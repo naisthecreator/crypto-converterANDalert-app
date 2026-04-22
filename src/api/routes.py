@@ -377,3 +377,16 @@ def delete_alert(alert_id):
     db.session.delete(alert)
     db.session.commit()
     return jsonify({"message": "Alert deleted"}), 200
+
+
+@api.route("/alerts/<int:alert_id>/test", methods=["POST"])
+@jwt_required()
+def test_alert(alert_id):
+    user = _current_user()
+    alert = db.session.get(Alert, alert_id)
+    if alert is None or alert.user_id != user.id:
+        raise APIException("Alert not found", 404)
+    subject = f"Price alert (TEST): {alert.coin_id.upper()} {alert.direction} {alert.target_price} {alert.vs_currency.upper()}"
+    body = f"This is a test notification for your alert on {alert.coin_id}."
+    notifications.notify_user(user, subject, body)
+    return jsonify({"message": "Test notification sent"}), 200

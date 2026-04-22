@@ -6,6 +6,7 @@ import {
   createAlert,
   updateAlert,
   deleteAlert,
+  testAlert,
 } from "../api/endpoints";
 
 const emptyForm = {
@@ -100,6 +101,21 @@ export const Alerts = () => {
     try {
       await deleteAlert(id);
       dispatch({ type: "remove_alert", payload: id });
+    } catch (err) {
+      dispatch({
+        type: "set_toast",
+        payload: { type: "error", message: err.message },
+      });
+    }
+  };
+
+  const handleTest = async (id) => {
+    try {
+      await testAlert(id);
+      dispatch({
+        type: "set_toast",
+        payload: { type: "success", message: "Test notification sent — check the server terminal" },
+      });
     } catch (err) {
       dispatch({
         type: "set_toast",
@@ -252,6 +268,13 @@ export const Alerts = () => {
                       title={a.is_active ? "Pause" : "Activate"}
                     >
                       {a.is_active ? "Pause" : "Activate"}
+                    </button>
+                    <button
+                      className="btn btn-sm btn-outline-info me-1"
+                      onClick={() => handleTest(a.id)}
+                      title="Send a test notification now"
+                    >
+                      Test
                     </button>
                     <button
                       className="btn btn-sm btn-outline-primary me-1"

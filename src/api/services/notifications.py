@@ -20,7 +20,11 @@ def send_sms(to_number, body):
     token = _env("TWILIO_AUTH_TOKEN")
     from_number = _env("TWILIO_FROM_NUMBER")
     if not (sid and token and from_number and to_number):
-        log.info("[SMS skipped - not configured] to=%s body=%s", to_number, body)
+        print("\n" + "=" * 60, flush=True)
+        print("  [SMS NOTIFICATION]  (Twilio not configured — dev mode)", flush=True)
+        print(f"  To:   {to_number}", flush=True)
+        print(f"  Body: {body}", flush=True)
+        print("=" * 60 + "\n", flush=True)
         return False
     try:
         from twilio.rest import Client
@@ -36,10 +40,12 @@ def send_email(to_email, subject, body):
     api_key = _env("SENDGRID_API_KEY")
     from_email = _env("SENDGRID_FROM_EMAIL")
     if not (api_key and from_email and to_email):
-        log.info(
-            "[Email skipped - not configured] to=%s subject=%s body=%s",
-            to_email, subject, body,
-        )
+        print("\n" + "=" * 60, flush=True)
+        print("  [EMAIL NOTIFICATION]  (SendGrid not configured — dev mode)", flush=True)
+        print(f"  To:      {to_email}", flush=True)
+        print(f"  Subject: {subject}", flush=True)
+        print(f"  Body:    {body}", flush=True)
+        print("=" * 60 + "\n", flush=True)
         return False
     try:
         from sendgrid import SendGridAPIClient

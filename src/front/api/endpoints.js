@@ -39,3 +39,4 @@ export const createAlert = (payload) => client.post("/alerts", payload).then((r)
 export const updateAlert = (id, payload) =>
   client.put(`/alerts/${id}`, payload).then((r) => r.data);
 export const deleteAlert = (id) => client.delete(`/alerts/${id}`).then((r) => r.data);
+export const testAlert = (id) => client.post(`/alerts/${id}/test`).then((r) => r.data);
